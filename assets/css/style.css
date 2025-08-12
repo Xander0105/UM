@@ -1,0 +1,228 @@
+/* Custom styles that complement Tailwind */
+
+/* Base styles */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Ensures scrolling to anchors doesn't hide content behind navbar */
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Section title underline */
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background-color: var(--primary-color);
+    @apply bg-primary-light dark:bg-primary-dark transition-colors duration-300;
+}
+
+/* Skill category heading underline */
+.skill-category h3::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 40px;
+    height: 3px;
+    @apply bg-primary-light dark:bg-primary-dark transition-colors duration-300;
+}
+
+/* Active navigation link underline */
+.nav-link.active::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    @apply bg-primary-light dark:bg-primary-dark transition-colors duration-300;
+}
+
+/* Mobile menu hamburger animation */
+.hamburger-menu.active .bar:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.hamburger-menu.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger-menu.active .bar:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Typing animation for hero section */
+.typing-animation {
+    border-right: 2px solid;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 3.5s steps(40, end), blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0 }
+    to { width: 100% }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: currentColor; }
+}
+
+/* Project card hover effect */
+.project-card {
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Skill progress bar animation */
+.skill-progress {
+    width: 0;
+    transition: width 1s ease-in-out;
+}
+
+/* Form input focus styles */
+input:focus, textarea:focus {
+    outline: none;
+    @apply ring-2 ring-primary-light dark:ring-primary-dark border-transparent;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+    @apply bg-primary-light/50 dark:bg-primary-dark/50 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-light dark:bg-primary-dark;
+}
+
+/* Fade in animations for elements */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Prevent FOUC (Flash of Unstyled Content) when theme changes */
+.transition-theme {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Utility classes for theme transition */
+.theme-transition-bg {
+    transition: background-color 0.3s ease;
+}
+
+.theme-transition-text {
+    transition: color 0.3s ease;
+}
+
+.theme-transition-border {
+    transition: border-color 0.3s ease;
+}
+
+/* Custom styles for form validation */
+input.error, textarea.error {
+    @apply border-red-500 dark:border-red-500;
+}
+
+.error-message {
+    @apply text-red-500 text-sm mt-1;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 640px) {
+    .section-title::after {
+        width: 80px;
+    }
+    
+    .typing-animation {
+        animation: typing 2.5s steps(30, end), blink-caret 0.75s step-end infinite;
+    }
+}
+
+/* Print styles - optimize for resume printing */
+@media print {
+    body {
+        @apply bg-white text-black;
+    }
+    
+    nav, footer, .cta-buttons, #contact {
+        display: none !important;
+    }
+    
+    section {
+        padding: 20px 0 !important;
+        page-break-inside: avoid;
+    }
+    
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+    
+    h1, h2, h3 {
+        color: black !important;
+    }
+    
+    a {
+        text-decoration: none !important;
+        color: black !important;
+    }
+    
+    .project-card, .skill-category, .info-item {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+}
+
+/* Accessibility focus styles */
+a:focus, button:focus, input:focus, textarea:focus, [tabindex]:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+}
+
+/* Skip to content link for accessibility */
+.skip-to-content {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    padding: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    z-index: 9999;
+    transition: top 0.3s;
+}
+
+.skip-to-content:focus {
+    top: 0;
+}
+
+/* Custom animation for skill bars */
+@keyframes growWidth {
+    from { width: 0; }
+    to { width: var(--progress-width); }
+}

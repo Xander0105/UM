@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Praful Singh | Software Developer</title>
+    <!-- Favicon -->
+    <link rel="icon" href="assets/images/favicon.ico" type="image/x-icon">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#0066cc',
+                            dark: '#3a8eff'
+                        },
+                        secondary: {
+                            light: '#333333',
+                            dark: '#0a0a0a'
+                        },
+                        background: {
+                            light: '#f5f5f7',
+                            dark: '#121212'
+                        },
+                        card: {
+                            light: '#ffffff',
+                            dark: '#1e1e1e'
+                        },
+                        text: {
+                            light: '#333333',
+                            dark: '#e0e0e0',
+                            lightMuted: '#666666',
+                            darkMuted: '#aaaaaa'
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s ease forwards',
+                        'fade-in': 'fadeIn 0.6s ease forwards'
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark transition-colors duration-300">
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full bg-white/95 dark:bg-card-dark/95 shadow-md z-50 transition-colors duration-300">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="text-3xl font-bold text-primary-light dark:text-primary-dark border-2 border-primary-light dark:border-primary-dark w-12 h-12 rounded-full flex items-center justify-center transition-colors duration-300">
+                    PS
+                </div>
+            </div>
+            
+            <ul class="hidden md:flex space-x-8" id="navLinks">
+                <li><a href="#home" class="nav-link active relative font-medium text-lg text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300">Home</a></li>
+                <li><a href="#about" class="nav-link relative font-medium text-lg text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300">About</a></li>
+                <li><a href="#skills" class="nav-link relative font-medium text-lg text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300">Skills</a></li>
+                <li><a href="#projects" class="nav-link relative font-medium text-lg text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300">Projects</a></li>
+                <li><a href="#education" class="nav-link relative font-medium text-lg text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300">Education</a></li>
+                <li><a href="#contact" class="nav-link relative font-medium text-lg text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300">Contact</a></li>
+            </ul>
+            
+            <div class="flex items-center">
+                <button id="themeToggle" class="w-10 h-10 flex items-center justify-center text-text-light dark:text-text-dark hover:text-primary-light dark:hover:text-primary-dark transition-colors duration-300 mr-4">
+                    <i class="fas fa-moon dark:hidden"></i>
+                    <i class="fas fa-sun hidden dark:block"></i>
+                </button>
+                
+                <div class="md:hidden hamburger-menu cursor-pointer" id="hamburgerMenu">
+                    <div class="w-6 h-0.5 bg-text-light dark:bg-text-dark mb-1.5 transition-all duration-300"></div>
+                    <div class="w-6 h-0.5 bg-text-light dark:bg-text-dark mb-1.5 transition-all duration-300"></div>
+                    <div class="w-6 h-0.5 bg-text-light dark:bg-text-dark transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="md:hidden mobile-menu hidden bg-white dark:bg-card-dark shadow-md transition-all duration-300" id="mobileMenu">
+            <ul class="py-4">
+                <li><a href="#home" class="mobile-nav-link block py-3 px-6 text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300">Home</a></li>
+                <li><a href="#about" class="mobile-nav-link block py-3 px-6 text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300">About</a></li>
+                <li><a href="#skills" class="mobile-nav-link block py-3 px-6 text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300">Skills</a></li>
+                <li><a href="#projects" class="mobile-nav-link block py-3 px-6 text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300">Projects</a></li>
+                <li><a href="#education" class="mobile-nav-link block py-3 px-6 text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300">Education</a></li>
+                <li><a href="#contact" class="mobile-nav-link block py-3 px-6 text-text-light dark:text-text-dark hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors duration-300">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="min-h-screen flex items-center pt-20 bg-gradient-to-br from-primary-light/5 to-primary-light/10 dark:from-primary-dark/5 dark:to-primary-dark/10 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl font-bold mb-4 text-primary-light dark:text-primary-dark transition-colors duration-300 animate-fade-in-up">PRAFUL SINGH</h1>
+                <div class="overflow-hidden h-12">
+                    <h2 id="typingText" class="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 inline-block typing-animation">Software Developer</h2>
+                </div>
+                <p class="text-lg sm:text-xl text-text-lightMuted dark:text-text-darkMuted mb-8 transition-colors duration-300 animate-fade-in">Building innovative solutions with modern technologies</p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in">
+                    <a href="#projects" class="px-6 sm:px-8 py-3 bg-primary-light dark:bg-primary-dark text-white font-semibold rounded-lg hover:translate-y-[-3px] hover:shadow-lg transition-all duration-300">View Projects</a>
+                    <a href="resume.pdf" download="Praful_Singh_Resume.pdf" target="_blank" class="px-6 sm:px-8 py-3 border-2 border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark font-semibold rounded-lg hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 hover:translate-y-[-3px] hover:shadow-lg transition-all duration-300">Download Resume</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 sm:py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 relative pb-4 after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">About Me</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10">
+                <div class="about-text">
+                    <p class="text-base sm:text-lg mb-6 transition-colors duration-300">Dedicated professional known for a proactive approach and rapid adaptability. I possess strong work ethic and effective communication skills, enhancing team collaboration. I'm committed to contributing to organizational goals while fostering a dynamic work environment.</p>
+                    <p class="text-base sm:text-lg transition-colors duration-300">Currently working as a Web Dev Intern, I'm passionate about creating efficient and user-friendly applications using modern technologies.</p>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-card-light dark:bg-card-dark p-5 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 text-primary-light dark:text-primary-dark transition-colors duration-300">Languages</h3>
+                        <p class="transition-colors duration-300">English (C2), Hindi (Native), German (A1), French (A1)</p>
+                    </div>
+                    <div class="bg-card-light dark:bg-card-dark p-5 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 text-primary-light dark:text-primary-dark transition-colors duration-300">Certifications</h3>
+                        <p class="transition-colors duration-300">Full-Stack Web Developer - Udemy<br>Data Analytics - Coursera<br>Advanced CSS - Coursera</p>
+                    </div>
+                    <div class="bg-card-light dark:bg-card-dark p-5 sm:p-6 rounded-lg shadow-md hover:shadow-lg transition-all duration-300">
+                        <h3 class="text-lg sm:text-xl font-semibold mb-3 text-primary-light dark:text-primary-dark transition-colors duration-300">Awards/Activities</h3>
+                        <p class="transition-colors duration-300">Research paper on Smart Wardrobe (IEEE)<br>Copyright: Image Super-Resolution<br>Virtual College Gallery<br>Organizer - Persona Fest (MIT ADT)<br>Completed 100 Days of Code (Unskool)<br>GATE 2025 Qualifier</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-16 sm:py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 relative pb-4 after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Technical Skills</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-6">
+                <div class="skill-category bg-card-light dark:bg-card-dark p-5 sm:p-6 rounded-lg shadow-md hover:shadow-xl hover:translate-y-[-5px] transition-all duration-300">
+                    <h3 class="text-lg sm:text-xl font-semibold mb-4 pb-2 relative text-primary-light dark:text-primary-dark after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Languages</h3>
+                    <ul class="space-y-2">
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">C/C++</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Java</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Python</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">JavaScript</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">TypeScript</li>
+                    </ul>
+                </div>
+                <div class="skill-category bg-card-light dark:bg-card-dark p-5 sm:p-6 rounded-lg shadow-md hover:shadow-xl hover:translate-y-[-5px] transition-all duration-300">
+                    <h3 class="text-lg sm:text-xl font-semibold mb-4 pb-2 relative text-primary-light dark:text-primary-dark after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Web</h3>
+                    <ul class="space-y-2">
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">React.js</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Next.js</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Node.js</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">HTML</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">CSS</li>
+                    </ul>
+                </div>
+                <div class="skill-category bg-card-light dark:bg-card-dark p-5 sm:p-6 rounded-lg shadow-md hover:shadow-xl hover:translate-y-[-5px] transition-all duration-300">
+                    <h3 class="text-lg sm:text-xl font-semibold mb-4 pb-2 relative text-primary-light dark:text-primary-dark after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Databases</h3>
+                    <ul class="space-y-2">
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">MongoDB</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">MySQL</li>
+                    </ul>
+                </div>
+                <div class="skill-category bg-card-light dark:bg-card-dark p-5 sm:p-6 rounded-lg shadow-md hover:shadow-xl hover:translate-y-[-5px] transition-all duration-300">
+                    <h3 class="text-lg sm:text-xl font-semibold mb-4 pb-2 relative text-primary-light dark:text-primary-dark after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Tools/Platforms</h3>
+                    <ul class="space-y-2">
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Git</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Figma</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Android Studio</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Flutter</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">WordPress</li>
+                    </ul>
+                </div>
+                <div class="skill-category bg-card-light dark:bg-card-dark p-5 sm:p-6 rounded-lg shadow-md hover:shadow-xl hover:translate-y-[-5px] transition-all duration-300">
+                    <h3 class="text-lg sm:text-xl font-semibold mb-4 pb-2 relative text-primary-light dark:text-primary-dark after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Other</h3>
+                    <ul class="space-y-2">
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Machine Learning</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Deep Learning</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">DevOps</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Critical Thinking</li>
+                        <li class="pl-5 relative before:content-['▹'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Problem Solving</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Interactive Skill Meter -->
+            <div class="mt-12 sm:mt-16 bg-card-light dark:bg-card-dark p-6 sm:p-8 rounded-lg shadow-md transition-colors duration-300">
+                <h3 class="text-xl sm:text-2xl font-semibold mb-6 text-center text-primary-light dark:text-primary-dark transition-colors duration-300">Proficiency Levels</h3>
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>JavaScript</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                            <div class="bg-primary-light dark:bg-primary-dark h-2.5 rounded-full skill-progress" data-progress="85"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>React.js</span>
+                            <span>80%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                            <div class="bg-primary-light dark:bg-primary-dark h-2.5 rounded-full skill-progress" data-progress="80"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>Python</span>
+                            <span>75%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                            <div class="bg-primary-light dark:bg-primary-dark h-2.5 rounded-full skill-progress" data-progress="75"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>Node.js</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                            <div class="bg-primary-light dark:bg-primary-dark h-2.5 rounded-full skill-progress" data-progress="70"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between mb-1">
+                            <span>Machine Learning</span>
+                            <span>65%</span>
+                        </div>
+                        <div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5">
+                            <div class="bg-primary-light dark:bg-primary-dark h-2.5 rounded-full skill-progress" data-progress="65"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-16 sm:py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 relative pb-4 after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Projects</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <div class="project-card bg-card-light dark:bg-card-dark rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-48 bg-gray-200 dark:bg-gray-700 overflow-hidden">
+                        <img src="assets/images/projects/twitter-clone.jpg" alt="Twitter Clone" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2 text-primary-light dark:text-primary-dark transition-colors duration-300">Twitter Clone</h3>
+                        <p class="text-sm text-text-lightMuted dark:text-text-darkMuted mb-2 transition-colors duration-300">Jun 2024 - Aug 2024</p>
+                        <p class="text-sm text-text-lightMuted dark:text-text-darkMuted mb-4 transition-colors duration-300">Self Project</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Created a full-stack Twitter clone using MERN stack with real-time tweet updates.</li>
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Implemented user authentication and interactive UI features.</li>
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Reduced load time by optimizing component rendering.</li>
+                        </ul>
+                        <div class="flex gap-4">
+                            <a href="#" class="px-4 py-2 bg-primary-light dark:bg-primary-dark text-white text-sm font-semibold rounded hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">View Demo</a>
+                            <a href="#" class="px-4 py-2 border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark text-sm font-semibold rounded hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-card-light dark:bg-card-dark rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-48 bg-gray-200 dark:bg-gray-700 overflow-hidden">
+                        <img src="assets/images/projects/ai-chatbot.jpg" alt="AI Chatbot" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2 text-primary-light dark:text-primary-dark transition-colors duration-300">AI Chatbot</h3>
+                        <p class="text-sm text-text-lightMuted dark:text-text-darkMuted mb-2 transition-colors duration-300">Sep 2024 - Dec 2024</p>
+                        <p class="text-sm text-text-lightMuted dark:text-text-darkMuted mb-4 transition-colors duration-300">Self Project</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Developed an AI chatbot using Next.js and Python, enabling real-time NLP-based interactions.</li>
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Enhanced user engagement through dynamic responses and an optimized UI.</li>
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Integrated backend for data handling and query understanding.</li>
+                        </ul>
+                        <div class="flex gap-4">
+                            <a href="#" class="px-4 py-2 bg-primary-light dark:bg-primary-dark text-white text-sm font-semibold rounded hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">View Demo</a>
+                            <a href="#" class="px-4 py-2 border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark text-sm font-semibold rounded hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="project-card bg-card-light dark:bg-card-dark rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-48 bg-gray-200 dark:bg-gray-700 overflow-hidden">
+                        <img src="assets/images/projects/image-super-resolution.jpg" alt="Image Super-Resolution" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2 text-primary-light dark:text-primary-dark transition-colors duration-300">Image Super-Resolution</h3>
+                        <p class="text-sm text-text-lightMuted dark:text-text-darkMuted mb-2 transition-colors duration-300">Sep 2023 - May 2024</p>
+                        <p class="text-sm text-text-lightMuted dark:text-text-darkMuted mb-4 transition-colors duration-300">Guided by Prof. Trupti Kudale</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Built a deep learning model to upscale 480p images to 4K resolution.</li>
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Convolutional networks and pixel shuffle layers were used to improve quality.</li>
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Reduced noise and artifacts while enhancing image clarity.</li>
+                        </ul>
+                        <div class="flex gap-4">
+                            <a href="#" class="px-4 py-2 bg-primary-light dark:bg-primary-dark text-white text-sm font-semibold rounded hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">View Demo</a>
+                            <a href="#" class="px-4 py-2 border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark text-sm font-semibold rounded hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 hover:translate-y-[-3px] hover:shadow
+                            <a href="#" class="px-4 py-2 border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark text-sm font-semibold rounded hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-card bg-card-light dark:bg-card-dark rounded-lg overflow-hidden shadow-md hover:shadow-xl transition-all duration-300">
+                    <div class="relative h-48 bg-gray-200 dark:bg-gray-700 overflow-hidden">
+                        <img src="assets/images/projects/smart-wardrobe.jpg" alt="Smart Wardrobe System" class="w-full h-full object-cover opacity-80 hover:opacity-100 transition-opacity duration-300">
+                    </div>
+                    <div class="p-5 sm:p-6">
+                        <h3 class="text-xl sm:text-2xl font-semibold mb-2 text-primary-light dark:text-primary-dark transition-colors duration-300">Smart Wardrobe System</h3>
+                        <p class="text-sm text-text-lightMuted dark:text-text-darkMuted mb-2 transition-colors duration-300">Dec 2022 - Feb 2023</p>
+                        <p class="text-sm text-text-lightMuted dark:text-text-darkMuted mb-4 transition-colors duration-300">Guided by Prof. Nilima Kulkarni</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Engineered a system to recommend clothing combinations based on image input.</li>
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Used machine learning to analyze user wardrobe uploads.</li>
+                            <li class="pl-5 relative before:content-['•'] before:absolute before:left-0 before:text-primary-light dark:before:text-primary-dark transition-colors duration-300">Optimized suggestion algorithms for style and color harmony.</li>
+                        </ul>
+                        <div class="flex gap-4">
+                            <a href="#" class="px-4 py-2 bg-primary-light dark:bg-primary-dark text-white text-sm font-semibold rounded hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">View Demo</a>
+                            <a href="#" class="px-4 py-2 border border-primary-light dark:border-primary-dark text-primary-light dark:text-primary-dark text-sm font-semibold rounded hover:bg-primary-light/10 dark:hover:bg-primary-dark/10 hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">GitHub</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="py-16 sm:py-20 bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 relative pb-4 after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Education</h2>
+            <div class="max-w-3xl mx-auto bg-card-light dark:bg-card-dark p-6 sm:p-8 rounded-lg shadow-md transition-colors duration-300">
+                <h3 class="text-xl sm:text-2xl font-semibold mb-2 text-primary-light dark:text-primary-dark transition-colors duration-300">B.Tech in Computer Science & Engineering</h3>
+                <h4 class="text-lg sm:text-xl font-medium mb-3 transition-colors duration-300">MIT Art, Design and Technology University</h4>
+                <p class="text-text-lightMuted dark:text-text-darkMuted mb-4 transition-colors duration-300">CGPA: 7.30/10 | Jun 2024</p>
+                <p class="transition-colors duration-300">Relevant Coursework: Data Structures & Algorithms, OOP, OS, CN, DBMS, ML, Deep Learning</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 sm:py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="section-title text-3xl sm:text-4xl font-bold text-center mb-12 sm:mb-16 relative pb-4 after:bg-primary-light dark:after:bg-primary-dark transition-colors duration-300">Contact Me</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="md:col-span-1 bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-md transition-colors duration-300">
+                    <div class="space-y-6">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-primary-light/20 dark:bg-primary-dark/20 flex items-center justify-center text-primary-light dark:text-primary-dark mr-4">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <p class="transition-colors duration-300">Mumbai, Maharashtra</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-primary-light/20 dark:bg-primary-dark/20 flex items-center justify-center text-primary-light dark:text-primary-dark mr-4">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <p class="transition-colors duration-300">prafuls0105@gmail.com</p>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-full bg-primary-light/20 dark:bg-primary-dark/20 flex items-center justify-center text-primary-light dark:text-primary-dark mr-4">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <p class="transition-colors duration-300">+91 8433895275</p>
+                        </div>
+                    </div>
+                    <div class="flex mt-8 space-x-4">
+                        <a href="https://linkedin.com/in/praful-singh-2335781bb" target="_blank" class="w-10 h-10 rounded-full bg-primary-light dark:bg-primary-dark flex items-center justify-center text-white hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com/Xander0105" target="_blank" class="w-10 h-10 rounded-full bg-primary-light dark:bg-primary-dark flex items-center justify-center text-white hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="#" target="_blank" class="w-10 h-10 rounded-full bg-primary-light dark:bg-primary-dark flex items-center justify-center text-white hover:translate-y-[-3px] hover:shadow-md transition-all duration-300">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-2 bg-card-light dark:bg-card-dark p-6 rounded-lg shadow-md transition-colors duration-300">
+                    <form id="contactForm" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block mb-2 font-medium">Name <span class="text-red-500">*</span></label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-gray-800 text-text-light dark:text-text-dark transition-colors duration-300" required>
+                                <span id="nameError" class="text-red-500 text-sm mt-1 hidden">Please enter your name</span>
+                            </div>
+                            <div>
+                                <label for="email" class="block mb-2 font-medium">Email <span class="text-red-500">*</span></label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-gray-800 text-text-light dark:text-text-dark transition-colors duration-300" required>
+                                <span id="emailError" class="text-red-500 text-sm mt-1 hidden">Please enter a valid email address</span>
+                            </div>
+                        </div>
+                        <div>
+                            <label for="subject" class="block mb-2 font-medium">Subject <span class="text-red-500">*</span></label>
+                            <input type="text" id="subject" name="subject" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-gray-800 text-text-light dark:text-text-dark transition-colors duration-300" required>
+                            <span id="subjectError" class="text-red-500 text-sm mt-1 hidden">Please enter a subject</span>
+                        </div>
+                        <div>
+                            <label for="message" class="block mb-2 font-medium">Message <span class="text-red-500">*</span></label>
+                            <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark bg-white dark:bg-gray-800 text-text-light dark:text-text-dark transition-colors duration-300" required></textarea>
+                            <span id="messageError" class="text-red-500 text-sm mt-1 hidden">Please enter your message</span>
+                        </div>
+                        <button type="submit" class="px-6 py-3 bg-primary-light dark:bg-primary-dark text-white font-semibold rounded-lg hover:translate-y-[-3px] hover:shadow-lg transition-all duration-300">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-secondary-light dark:bg-secondary-dark text-white py-8 transition-colors duration-300">
+        <div class="container mx-auto px-4 text-center">
+            <p>&copy; 2025 Praful Singh. All rights reserved.</p>
+            <p class="mt-2 text-sm">Made with <span class="text-red-500">❤</span> using HTML, TailwindCSS & JavaScript</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="assets/js/main.js"></script>
+</body>
+</html>
